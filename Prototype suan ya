@@ -1,1 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Suan Ya — Herb Garden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --cream:#f5f0e8;
+  --cream-dark:#ede6d6;
+  --green-deep:#1e3a2a;
+  --green-mid:#2e5c3e;
+  --green-light:#4a7c5c;
+  --green-pale:#d4e6d8;
+  --brown:#5c3d1e;
+  --brown-light:#c4956a;
+  --text:#1a1a15;
+  --muted:#5a5a50;
+  --border:rgba(30,58,42,0.12);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--cream);color:var(--text);line-height:1.6;overflow-x:hidden;}
 
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.4rem 5vw;
+  transition:background 0.4s,box-shadow 0.4s;
+}
+nav.scrolled{background:rgba(245,240,232,0.96);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--border);}
+.nav-brand{display:flex;flex-direction:column;line-height:1.15;}
+.nav-brand-main{font-family:var(--serif);font-size:2rem;font-weight:600;letter-spacing:0.02em;color:#f5f0e8;}
+.nav-brand-sub{font-size:0.72rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,240,232,0.55);}
+nav.scrolled .nav-brand-main{color:var(--green-deep);}
+nav.scrolled .nav-brand-sub{color:var(--green-light);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{font-size:0.8rem;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;color:var(--green-deep);opacity:0.7;transition:opacity 0.2s;}
+.nav-links a:hover{opacity:1;}
+.nav-cta{font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;padding:0.6rem 1.4rem;border:1px solid var(--green-mid);color:var(--green-mid);text-decoration:none;border-radius:2px;transition:background 0.2s,color 0.2s;}
+.nav-cta:hover{background:var(--green-mid);color:var(--cream);}
+
+.hero{
+  min-height:100vh;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  background:var(--green-deep);
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 40%, rgba(74,124,92,0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 80% at 20% 70%, rgba(46,92,62,0.4) 0%, transparent 55%),
+    linear-gradient(160deg, #0f2218 0%, #1e3a2a 40%, #162d1f 100%);
+}
+.leaf{position:absolute;opacity:0.07;pointer-events:none;}
+.leaf-1{width:320px;height:320px;border-radius:50% 5% 50% 5%;background:var(--green-light);top:-60px;right:8%;transform:rotate(-30deg);}
+.leaf-2{width:220px;height:380px;border-radius:50% 5% 50% 5%;background:var(--green-light);bottom:5%;left:4%;transform:rotate(20deg);}
+.leaf-3{width:180px;height:280px;border-radius:50% 5% 50% 5%;background:var(--brown-light);bottom:15%;right:15%;transform:rotate(-50deg);}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 5vw;max-width:900px;}
+.hero-eyebrow{display:inline-block;font-size:0.68rem;font-weight:500;letter-spacing:0.3em;text-transform:uppercase;color:var(--brown-light);margin-bottom:2rem;padding:0.4rem 1.2rem;border:1px solid rgba(196,149,106,0.3);border-radius:20px;}
+.hero-title{font-family:var(--serif);font-size:clamp(3.5rem,9vw,8rem);font-weight:300;line-height:0.95;letter-spacing:-0.01em;color:#f5f0e8;margin-bottom:0.3em;}
+.hero-title em{font-style:italic;color:rgba(196,149,106,0.85);}
+.hero-subtitle{font-family:var(--serif);font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:300;font-style:italic;color:rgba(245,240,232,0.5);margin-bottom:3rem;letter-spacing:0.02em;}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-primary{padding:0.95rem 2.5rem;background:var(--brown-light);color:var(--green-deep);font-size:0.78rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:background 0.2s,transform 0.15s;}
+.btn-primary:hover{background:#d4a57a;transform:translateY(-2px);}
+.btn-ghost{padding:0.95rem 2.5rem;border:1px solid rgba(245,240,232,0.3);color:rgba(245,240,232,0.7);font-size:0.78rem;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:border-color 0.2s,color 0.2s;}
+.btn-ghost:hover{border-color:rgba(245,240,232,0.7);color:#f5f0e8;}
+.hero-watermark{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-family:var(--serif);font-size:clamp(8rem,22vw,20rem);
+  font-weight:600;letter-spacing:-0.04em;white-space:nowrap;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(245,240,232,0.07);
+  pointer-events:none;user-select:none;line-height:1;
+}
+.hero-brand-lockup{margin-bottom:2rem;}
+.hero-brand-en{
+  display:block;font-family:var(--serif);
+  font-size:clamp(4rem,11vw,10rem);
+  font-weight:600;line-height:0.9;
+  letter-spacing:-0.02em;color:#f5f0e8;
+}
+.hero-brand-th{
+  display:block;font-family:var(--serif);
+  font-size:clamp(2rem,5vw,4.5rem);
+  font-weight:300;font-style:italic;
+  letter-spacing:0.06em;color:var(--brown-light);
+  margin-top:0.15em;
+}
+
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:rgba(245,240,232,0.35);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,rgba(245,240,232,0.3),transparent);}
+.strip{background:var(--green-mid);padding:1.2rem 5vw;display:flex;align-items:center;justify-content:center;gap:3rem;overflow:hidden;flex-wrap:wrap;}
+.strip-item{display:flex;align-items:center;gap:0.75rem;white-space:nowrap;font-size:0.72rem;font-weight:400;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,240,232,0.75);}
+.strip-dot{width:4px;height:4px;border-radius:50%;background:var(--brown-light);flex-shrink:0;}
+
+section{padding:7rem 5vw;}
+.label{font-size:0.68rem;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--green-light);display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;}
+.label::before{content:'';display:block;width:28px;height:1px;background:var(--green-light);}
+
+.about{background:var(--cream);}
+.about-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:7vw;align-items:start;}
+.about-visual{position:relative;padding-bottom:2rem;}
+.about-img-main{width:100%;aspect-ratio:3/4;background:linear-gradient(145deg,#1e3a2a 0%,#2e5c3e 50%,#1a3024 100%);border-radius:4px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.about-img-main::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 40% 60%,rgba(74,124,92,0.5),transparent),radial-gradient(ellipse 40% 60% at 70% 30%,rgba(196,149,106,0.2),transparent);}
+.about-plant-icon{font-size:8rem;color:rgba(245,240,232,0.08);position:absolute;bottom:2rem;right:2rem;line-height:1;}
+.about-tag{position:absolute;bottom:0;right:0;background:var(--brown-light);color:var(--green-deep);padding:1.5rem;border-radius:4px;font-family:var(--serif);font-size:2.5rem;font-weight:300;line-height:1;text-align:center;min-width:120px;}
+.about-tag-sub{display:block;font-family:var(--sans);font-size:0.62rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;margin-top:0.25rem;}
+.about-text{padding-top:1rem;}
+.about-title{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.5rem);font-weight:300;line-height:1.08;letter-spacing:-0.01em;margin-bottom:2rem;}
+.about-title em{font-style:italic;color:var(--green-light);}
+.about-body p{font-size:1rem;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:1.25rem;}
+.about-list{margin-top:2.5rem;border-top:1px solid var(--border);}
+.about-list-item{display:flex;justify-content:space-between;align-items:center;padding:0.9rem 0;border-bottom:1px solid var(--border);}
+.ali-key{font-size:0.78rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);}
+.ali-val{font-family:var(--serif);font-size:1.05rem;font-weight:400;}
+
+.herbs{background:var(--cream-dark);}
+.herbs-header{max-width:1200px;margin:0 auto 4rem;display:flex;justify-content:space-between;align-items:flex-end;}
+.herbs-title{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.5rem);font-weight:300;line-height:1.05;letter-spacing:-0.01em;}
+.herbs-title em{font-style:italic;color:var(--green-light);}
+.herbs-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.herb-card{background:var(--cream);position:relative;overflow:hidden;cursor:pointer;}
+.herb-img{height:280px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;transition:transform 0.5s cubic-bezier(0.22,1,0.36,1);}
+.herb-card:hover .herb-img{transform:scale(1.04);}
+.hi-1{background:linear-gradient(160deg,#1a3a20 0%,#2e6040 60%,#1e4a2a 100%);}
+.hi-2{background:linear-gradient(160deg,#2a3a1a 0%,#4a6030 60%,#3a4a20 100%);}
+.hi-3{background:linear-gradient(160deg,#3a2a1a 0%,#6a4a30 60%,#4a3220 100%);}
+.hi-4{background:linear-gradient(160deg,#1a2a3a 0%,#2a4a5a 60%,#1a3240 100%);}
+.hi-5{background:linear-gradient(160deg,#2a1a3a 0%,#4a3060 60%,#321a4a 100%);}
+.hi-6{background:linear-gradient(160deg,#1a3a2a 0%,#1e5a3e 60%,#153020 100%);}
+.herb-letter{font-family:var(--serif);font-size:7rem;font-weight:300;color:rgba(245,240,232,0.07);letter-spacing:-0.05em;line-height:1;position:absolute;}
+.herb-badge{position:absolute;top:1rem;left:1rem;font-size:0.62rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;background:rgba(245,240,232,0.15);color:rgba(245,240,232,0.85);padding:0.3rem 0.8rem;border-radius:20px;}
+.herb-info{padding:1.5rem 1.25rem 3rem;}
+.herb-name{font-family:var(--serif);font-size:1.3rem;font-weight:400;margin-bottom:0.2rem;letter-spacing:0.01em;}
+.herb-name-th{font-size:0.72rem;font-weight:400;color:var(--green-light);letter-spacing:0.1em;margin-bottom:0.5rem;}
+.herb-desc{font-size:0.83rem;font-weight:300;color:var(--muted);line-height:1.7;}
+.herb-arrow{position:absolute;bottom:1.25rem;right:1.25rem;width:32px;height:32px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.85rem;color:var(--green-mid);opacity:0;transition:opacity 0.2s;}
+.herb-card:hover .herb-arrow{opacity:1;}
+
+.philosophy{background:var(--green-deep);padding:7rem 5vw;text-align:center;}
+.philosophy-quote{font-family:var(--serif);font-size:clamp(1.8rem,4vw,3rem);font-weight:300;font-style:italic;color:rgba(245,240,232,0.85);max-width:700px;margin:0 auto 2rem;line-height:1.4;letter-spacing:0.01em;}
+.philosophy-author{font-size:0.7rem;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--brown-light);}
+.philosophy-stats{max-width:800px;margin:5rem auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(245,240,232,0.08);border:1px solid rgba(245,240,232,0.08);border-radius:4px;overflow:hidden;}
+.p-stat{background:transparent;padding:2rem 1rem;text-align:center;}
+.p-stat-num{font-family:var(--serif);font-size:3rem;font-weight:300;color:#f5f0e8;letter-spacing:-0.04em;line-height:1;}
+.p-stat-label{font-size:0.68rem;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,240,232,0.4);margin-top:0.4rem;}
+
+.work{background:var(--cream);}
+.work-inner{max-width:1200px;margin:0 auto;}
+.work-list{margin-top:4rem;}
+.work-item{display:grid;grid-template-columns:60px 1fr auto;align-items:center;gap:2.5rem;padding:2.5rem 0;border-bottom:1px solid var(--border);cursor:pointer;position:relative;transition:padding-left 0.3s;}
+.work-item:first-child{border-top:1px solid var(--border);}
+.work-item:hover{padding-left:1rem;}
+.wi-num{font-family:var(--serif);font-size:0.9rem;color:var(--muted);letter-spacing:0.05em;}
+.wi-title{font-family:var(--serif);font-size:1.6rem;font-weight:400;letter-spacing:-0.01em;margin-bottom:0.25rem;}
+.wi-tags{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.4rem;}
+.wi-tag{font-size:0.62rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;background:var(--green-pale);color:var(--green-deep);padding:0.2rem 0.7rem;border-radius:20px;}
+.wi-meta{text-align:right;display:flex;flex-direction:column;gap:0.5rem;align-items:flex-end;}
+.wi-year{font-size:0.8rem;color:var(--muted);}
+.wi-arrow{font-size:1.3rem;color:var(--green-mid);}
+
+.contact-wrap{background:var(--cream-dark);}
+.contact{max-width:1200px;margin:0 auto;padding:7rem 5vw;display:grid;grid-template-columns:1fr 1fr;gap:7vw;}
+.contact-title{font-family:var(--serif);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:300;line-height:1.05;letter-spacing:-0.02em;margin-bottom:1.5rem;}
+.contact-title em{font-style:italic;color:var(--green-light);}
+.contact-body{font-size:0.95rem;font-weight:300;color:var(--muted);line-height:1.85;margin-bottom:2.5rem;max-width:38ch;}
+.contact-right{display:flex;flex-direction:column;justify-content:center;gap:1.5rem;}
+.c-field{display:flex;flex-direction:column;gap:0.4rem;}
+.c-field label{font-size:0.68rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);}
+.c-field input,.c-field textarea{background:transparent;border:0;border-bottom:1px solid var(--border);padding:0.75rem 0;font-family:var(--sans);font-size:0.9rem;color:var(--text);outline:none;transition:border-color 0.2s;resize:none;}
+.c-field input:focus,.c-field textarea:focus{border-color:var(--green-mid);}
+.c-submit{align-self:flex-start;margin-top:0.5rem;padding:1rem 2.5rem;background:var(--green-deep);color:var(--cream);font-size:0.78rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;border:none;cursor:pointer;border-radius:2px;transition:background 0.2s,transform 0.15s;font-family:var(--sans);}
+.c-submit:hover{background:var(--green-mid);transform:translateY(-2px);}
+
+footer{background:var(--green-deep);padding:2.5rem 5vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-brand{font-family:var(--serif);font-size:1.1rem;color:rgba(245,240,232,0.7);letter-spacing:0.04em;}
+.footer-copy{font-size:0.72rem;letter-spacing:0.08em;color:rgba(245,240,232,0.3);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(245,240,232,0.4);text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:rgba(245,240,232,0.75);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.fade-in{opacity:0;}
+.fade-in.visible{animation:fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) forwards;}
+.fd1{animation-delay:0.08s;}.fd2{animation-delay:0.18s;}.fd3{animation-delay:0.28s;}.fd4{animation-delay:0.38s;}
+
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .about-inner,.contact{grid-template-columns:1fr;gap:3.5rem;}
+  .herbs-grid{grid-template-columns:1fr 1fr;}
+  .herbs-header{flex-direction:column;align-items:flex-start;gap:1rem;}
+  .work-item{grid-template-columns:40px 1fr;gap:1rem;}
+  .wi-meta{display:none;}
+  .philosophy-stats{grid-template-columns:1fr;}
+}
+@media(max-width:580px){
+  section{padding:5rem 5vw;}
+  .herbs-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-brand">
+    <span class="nav-brand-main">Suan Ya</span>
+    <span class="nav-brand-sub">สวนย่า · Herb Garden</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#herbs">Our Herbs</a></li>
+    <li><a href="#work">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in touch</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="leaf leaf-1"></div>
+  <div class="leaf leaf-2"></div>
+  <div class="leaf leaf-3"></div>
+  <div class="hero-watermark" aria-hidden="true">สวนย่า</div>
+  <div class="hero-content">
+    <span class="hero-eyebrow fade-in fd1">Organic · Traditional · Sustainable</span>
+    <h1 class="hero-brand-lockup fade-in fd2">
+      <span class="hero-brand-en">Suan Ya</span>
+      <span class="hero-brand-th">สวนย่า</span>
+    </h1>
+    <p class="hero-subtitle fade-in fd3">Traditional Thai herb cultivation &amp; botanical wellness</p>
+    <div class="hero-actions fade-in fd4">
+      <a href="#herbs" class="btn-primary">Explore our herbs</a>
+      <a href="#about" class="btn-ghost">Our story</a>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-item"><div class="strip-dot"></div>100% Organic Cultivation</div>
+  <div class="strip-item"><div class="strip-dot"></div>Traditional Thai Recipes</div>
+  <div class="strip-item"><div class="strip-dot"></div>Sustainably Harvested</div>
+  <div class="strip-item"><div class="strip-dot"></div>Since 2010</div>
+  <div class="strip-item"><div class="strip-dot"></div>Ayutthaya, Thailand</div>
+</div>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-visual fade-in">
+      <div class="about-img-main">
+        <div class="about-plant-icon" aria-hidden="true">✿</div>
+        <div style="width:200px;height:200px;border-radius:50%;border:1px solid rgba(245,240,232,0.08);"></div>
+        <div style="position:absolute;width:300px;height:300px;border-radius:50%;border:1px solid rgba(245,240,232,0.04);"></div>
+      </div>
+      <div class="about-tag">15+<span class="about-tag-sub">Years grown</span></div>
+    </div>
+    <div class="about-text">
+      <p class="label">Our story</p>
+      <h2 class="about-title">Where <em>ancient wisdom</em><br>meets the land</h2>
+      <div class="about-body">
+        <p>Suan Ya was born from a deep respect for Thailand's rich botanical heritage. Nestled in Ayutthaya province, our garden cultivates over 80 species of traditional Thai medicinal herbs — each plant tended by hand, each harvest timed by season.</p>
+        <p>We believe in the healing power of the earth. From lemongrass and galangal to holy basil and turmeric, every herb we grow carries centuries of wisdom and care in its roots.</p>
+      </div>
+      <div class="about-list">
+        <div class="about-list-item"><span class="ali-key">Location</span><span class="ali-val">Ayutthaya, Thailand</span></div>
+        <div class="about-list-item"><span class="ali-key">Founded</span><span class="ali-val">2010</span></div>
+        <div class="about-list-item"><span class="ali-key">Speciality</span><span class="ali-val">Thai medicinal herbs</span></div>
+        <div class="about-list-item"><span class="ali-key">Certification</span><span class="ali-val">Organic &amp; GAP certified</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="herbs" id="herbs">
+  <div class="herbs-header fade-in">
+    <div>
+      <p class="label">From the garden</p>
+      <h2 class="herbs-title">Featured<br><em>herbs &amp; plants</em></h2>
+    </div>
+    <a href="#contact" style="font-size:0.78rem;color:var(--muted);text-decoration:none;letter-spacing:0.08em;border-bottom:1px solid var(--border);padding-bottom:2px;white-space:nowrap;">View full catalogue →</a>
+  </div>
+  <div class="herbs-grid">
+    <div class="herb-card fade-in fd1">
+      <div class="herb-img hi-1"><div class="herb-letter" aria-hidden="true">L</div><span class="herb-badge">Bestseller</span></div>
+      <div class="herb-info"><p class="herb-name-th">ตะไคร้</p><h3 class="herb-name">Lemongrass</h3><p class="herb-desc">Aromatic stalks used in Thai cuisine and herbal teas. Known for its antimicrobial and digestive properties.</p></div>
+      <div class="herb-arrow">↗</div>
+    </div>
+    <div class="herb-card fade-in fd2">
+      <div class="herb-img hi-2"><div class="herb-letter" aria-hidden="true">G</div><span class="herb-badge">Medicinal</span></div>
+      <div class="herb-info"><p class="herb-name-th">ข่า</p><h3 class="herb-name">Galangal</h3><p class="herb-desc">A fragrant root prized in both cooking and traditional medicine for its powerful anti-inflammatory qualities.</p></div>
+      <div class="herb-arrow">↗</div>
+    </div>
+    <div class="herb-card fade-in fd3">
+      <div class="herb-img hi-3"><div class="herb-letter" aria-hidden="true">T</div><span class="herb-badge">Seasonal</span></div>
+      <div class="herb-info"><p class="herb-name-th">ขมิ้น</p><h3 class="herb-name">Turmeric</h3><p class="herb-desc">The golden root — used in traditional Thai remedies for centuries. Rich in curcumin with antioxidant benefits.</p></div>
+      <div class="herb-arrow">↗</div>
+    </div>
+    <div class="herb-card fade-in fd1">
+      <div class="herb-img hi-4"><div class="herb-letter" aria-hidden="true">B</div><span class="herb-badge">Sacred</span></div>
+      <div class="herb-info"><p class="herb-name-th">กระเพรา</p><h3 class="herb-name">Holy Basil</h3><p class="herb-desc">A cornerstone of Thai cooking and Ayurvedic medicine. Adaptogenic qualities support stress relief and clarity.</p></div>
+      <div class="herb-arrow">↗</div>
+    </div>
+    <div class="herb-card fade-in fd2">
+      <div class="herb-img hi-5"><div class="herb-letter" aria-hidden="true">P</div><span class="herb-badge">Rare</span></div>
+      <div class="herb-info"><p class="herb-name-th">บัวบก</p><h3 class="herb-name">Gotu Kola</h3><p class="herb-desc">Ancient herb of longevity. Supports memory, wound healing, and skin health in traditional Thai wellness practices.</p></div>
+      <div class="herb-arrow">↗</div>
+    </div>
+    <div class="herb-card fade-in fd3">
+      <div class="herb-img hi-6"><div class="herb-letter" aria-hidden="true">K</div><span class="herb-badge">Culinary</span></div>
+      <div class="herb-info"><p class="herb-name-th">ใบมะกรูด</p><h3 class="herb-name">Kaffir Lime</h3><p class="herb-desc">Aromatic leaves essential to Thai cuisine and natural beauty rituals. Uplifting citrus fragrance, rich in antioxidants.</p></div>
+      <div class="herb-arrow">↗</div>
+    </div>
+  </div>
+</section>
+
+<section class="philosophy">
+  <p class="label" style="justify-content:center;color:rgba(196,149,106,0.7);">Our philosophy</p>
+  <blockquote class="philosophy-quote">"The earth does not belong to us — we belong to the earth. Every seed we plant is a promise kept."</blockquote>
+  <p class="philosophy-author">— Suan Ya Collective</p>
+  <div class="philosophy-stats">
+    <div class="p-stat"><div class="p-stat-num">80+</div><div class="p-stat-label">Herb varieties</div></div>
+    <div class="p-stat"><div class="p-stat-num">15</div><div class="p-stat-label">Years growing</div></div>
+    <div class="p-stat"><div class="p-stat-num">200+</div><div class="p-stat-label">Farm partners</div></div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="work-inner">
+    <p class="label fade-in">Selected projects</p>
+    <h2 class="fade-in" style="font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.5rem);font-weight:300;letter-spacing:-0.01em;">What we've <em style="font-style:italic;color:var(--green-light);">built</em></h2>
+    <div class="work-list">
+      <div class="work-item fade-in fd1">
+        <span class="wi-num">01</span>
+        <div><h3 class="wi-title">Herbal CSA Programme</h3><div class="wi-tags"><span class="wi-tag">Community</span><span class="wi-tag">Subscription</span></div></div>
+        <div class="wi-meta"><span class="wi-year">2024</span><span class="wi-arrow">↗</span></div>
+      </div>
+      <div class="work-item fade-in fd2">
+        <span class="wi-num">02</span>
+        <div><h3 class="wi-title">Traditional Remedy Workshop Series</h3><div class="wi-tags"><span class="wi-tag">Education</span><span class="wi-tag">Wellness</span></div></div>
+        <div class="wi-meta"><span class="wi-year">2023</span><span class="wi-arrow">↗</span></div>
+      </div>
+      <div class="work-item fade-in fd3">
+        <span class="wi-num">03</span>
+        <div><h3 class="wi-title">Botanical Wellness Product Line</h3><div class="wi-tags"><span class="wi-tag">Product</span><span class="wi-tag">Branding</span></div></div>
+        <div class="wi-meta"><span class="wi-year">2023</span><span class="wi-arrow">↗</span></div>
+      </div>
+      <div class="work-item fade-in fd1">
+        <span class="wi-num">04</span>
+        <div><h3 class="wi-title">Agritourism Garden Experience</h3><div class="wi-tags"><span class="wi-tag">Tourism</span><span class="wi-tag">Experience</span></div></div>
+        <div class="wi-meta"><span class="wi-year">2022</span><span class="wi-arrow">↗</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="contact-wrap">
+  <div class="contact" id="contact">
+    <div class="fade-in">
+      <p class="label">Get in touch</p>
+      <h2 class="contact-title">Grow with<br><em>us</em></h2>
+      <p class="contact-body">Whether you're a wellness brand, a restaurant, or simply passionate about plants — we'd love to hear from you.</p>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;">
+        <p style="font-size:0.85rem;font-weight:300;color:var(--muted);">📍 Ayutthaya Province, Thailand</p>
+        <p style="font-size:0.85rem;font-weight:300;color:var(--muted);">✉️ hello@suanya.co.th</p>
+        <p style="font-size:0.85rem;font-weight:300;color:var(--muted);">📞 +66 35 000 000</p>
+      </div>
+    </div>
+    <div class="contact-right fade-in fd2">
+      <div class="c-field"><label>Your name</label><input type="text" placeholder="Somchai Jaidee"/></div>
+      <div class="c-field"><label>Email address</label><input type="email" placeholder="hello@example.com"/></div>
+      <div class="c-field"><label>How can we help?</label><textarea rows="4" placeholder="Tell us about your project or inquiry..."></textarea></div>
+      <button class="c-submit">Send message →</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-brand">Suan Ya · สวนย่า</span>
+  <span class="footer-copy">© 2026 Suan Ya Herb Garden, Ayutthaya</span>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">Facebook</a>
+    <a href="#">Line</a>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60));
+const io = new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
